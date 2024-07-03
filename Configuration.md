@@ -204,7 +204,8 @@ You can use this `helper` object to do various jobs with the detected hotword. I
 - return value: Promise(string) / **async function**
 - This method helps execute a shell script and return the result of execution. 
 
-Example) This example shows that when the hot word is detected, the `clock` module goes hidden, and the alert message will be displayed with the shell command `date`; then, after 5 seconds, the `clock` module will appear again.
+### Example 
+This example shows that when the hot word is detected, the `clock` module goes hidden, and the alert message will be displayed with the shell command `date`; then, after 5 seconds, the `clock` module will appear again.
 ```js
 onDetect: async ({ helper, error, result, payload }) => {
   if (error) return
