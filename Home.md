@@ -4,11 +4,13 @@ MagicMirror module with Picovoice's Porcupine for Hotword detector.
 My previous `MMM-Hotword` module is deprecated due to `snowboy` hot-word detecting engine closing its service. Fortunately, PICOVOICE's Porcupine and its siblings are good enough and cheap. So I rebuilt the hot-word detector again.
 
 
-## [[Installation]]
+## [[1. Installation]]
 
-## [[Configuration]]
+## [[2. Configuration]]
 
-## [[Control]]
+## [[3. Control]]
+
+## [[4. Example]]
 
 
 
