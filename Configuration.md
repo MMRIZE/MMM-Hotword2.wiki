@@ -14,7 +14,7 @@
 },
 ```
 
-## 1. Config options
+## Config options
 
 |**property**|**default**|**description**|
 |---|---|---|
@@ -130,7 +130,7 @@ Then, you need additional configuration of the module.
 > 2. The default built-in hotwords like `COMPUTER` will not work with the Non-English model.
 
 
-## 2. `onDetect` callback function
+## `onDetect` callback function
 You can define the job when the hotword is detected as a callback function.
 
 ```js
@@ -188,10 +188,23 @@ onDetect: ({ payload }) => {
 ```
 ### `helper`
 You can use this `helper` object to do various jobs with the detected hotword. It has a few methods;
-#### `helper.sendNotification(notification, payload)`:void
-#### `helper.getModules()`:array of MMmodules
+#### `helper.sendNotification(notification, payload)`
+- return value: void
+- This method helps send notifications to other modules.
+
+#### `helper.getModules()`
+- return value: Array of MagicMirror module instances
+- This method helps get other modules to manipulate them.
+
 #### `helper.getModule(moduleName)`:MMmodule
-#### `helper.shellExec(scriptText)`:promise(text)
+- return value: MagicMirror module instance
+- This method helps get a specific module to manipulate it.
+
+#### `helper.shellExec(scriptText)`
+- return value: Promise(string) / **async function**
+- This method helps execute a shell script and return the result of execution. 
+
+Example)
 ```js
 onDetect: async ({ helper, error, result, payload }) => {
   if (error) return
