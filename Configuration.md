@@ -35,7 +35,22 @@
 |`silentFrames`|100| The count of continuous frames below `soundThreashold` to detect end-of-utterance silence. It may vary depending on your devices and environments. Usually, this 100 value will be around 1.5 sec.|
 |`waitTimeout`| 30000 | (ms) Waiting for `continuousRecording` without voice will be stopped on this timer.|
 
-> * **`recorderFrameLength`** is the length of the audio frames to receive and **`recorderBufferedFramesCount`** is the internal buffer size. 512 * 50 / 16000 (sample Rate) would be 1.6 sec. If this value is too low, buffer overflows could occur, and audio frames could be dropped. A higher value will increase memory usage.
+- **`recorderFrameLength`** is the length of the audio frames to receive and **`recorderBufferedFramesCount`** is the internal buffer size. 512 * 50 / 16000 (sample Rate) would be 1.6 sec. If this value is too low, buffer overflows could occur, and audio frames could be dropped. A higher value will increase memory usage.
+- When **`continuousRecording: true`** is set, The detector will wait for the following vocal phrase of you until the end of the utterance or somewhat pause. Then the detected hotword and recorded voice would be delivered.
+```js
+{
+  hotword: 'COMPUTER',
+  continuousRecording: false,
+},
+// The detector will listen to your word, only `COMPUTER`. 
+
+{
+  hotword: 'COMPUTER',
+  continuousRecording: true,
+}
+// The detector will listen to `Computer, What time is it now?`, 
+// then the detected `COMPUTER` and the recorded file which has `What time is it now` will be delivered to onDetect callback function.
+```
 
 ### Individual Hotword definition
 ```js
@@ -126,11 +141,20 @@ onDetect : async ({ helper, error, result, payload }) => {
   ...
 },
 ```
+`onDetect` callback function is `async` function, so MMM-Hotword2 can know when your job is finished.
+
+This callback function can have 4 objects as a parameter object. / `error`, `result`, `payload` and `helper`.
+
 ### `error`
 If the detector encounters an error, this object will be returned.
+```js
+onDetect: async ({ error }) => {
+  console.log(error)
+}
+```
 
 ### `result`
-Usually, it will carry the found hotword. If you set `continuousRecording`, it will also deliver `filePath` and `fileUrl`.
+Usually, it will carry the hotword found. If you set `continuousRecording`, it will also deliver `filePath` and `fileUrl`.
 ```js
 {
   hotword: 'COMPUTER',
