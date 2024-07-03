@@ -356,25 +356,24 @@ this.sendNotification('HOTWORD_ACTIVATE', {
 ### Show and Hide modules by calling "COMPUTER"
 ```js
 {
-	module: "MMM-Hotword2",
-	position: "bottom_right",
-	config: {
-		hotwords: [
-			{
-				hotword: "COMPUTER",
+  module: "MMM-Hotword2",
+  position: "bottom_right",
+  config: {
+    hotwords: [
+      {
+        hotword: "COMPUTER",
         restart: true,
-				onDetect: ({ helper, error }) => {
+        onDetect: ({ helper, error }) => {
           const toShow = [ "clock", "weather"]
           const toHide = [ "calendar", "newsfeed"]
           const modules = helper.getModules()
-          for (const m of modules) {
-            if (toShow.includes(m.name)) m.show()
-            if (toHide.includes(m.name)) m.hide()
+          for (const module of modules) {
+            if (toShow.includes(module.name)) module.show()
+            if (toHide.includes(module.name)) module.hide()
           }
-				},
-			},
-		],
-
-	},
+        },
+      },
+    ],
+  },
 },
 ```
