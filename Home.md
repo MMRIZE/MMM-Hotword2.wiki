@@ -10,7 +10,18 @@ My previous `MMM-Hotword` module is deprecated due to `snowboy` hot-word detecti
 
 ## [[3. Control]]
 
-## [[4. Example]]
+## [[4. How to Use]]
+
+## [[4. Real Usage Examples]]
+
+## Misc.
+
+### History
+#### `1.0.0` (2024-07-03)
+- Released
+
+### Author
+- Seongnoh Yi / eouia0819@gmail.com
 
 
 
