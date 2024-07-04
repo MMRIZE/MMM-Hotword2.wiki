@@ -14,7 +14,7 @@ My previous `MMM-Hotword` module is deprecated due to `snowboy` hot-word detecti
 
 ## [[5. Real Usage Examples]]
 
-## Misc.
+## 6. Misc.
 
 ### History
 #### `1.0.0` (2024-07-03)
@@ -33,28 +33,3 @@ My previous `MMM-Hotword` module is deprecated due to `snowboy` hot-word detecti
 
 
 
-## Real Usage Examples;
-### Show and Hide modules by calling "COMPUTER"
-```js
-{
-  module: "MMM-Hotword2",
-  position: "bottom_right",
-  config: {
-    hotwords: [
-      {
-        hotword: "COMPUTER",
-        restart: true,
-        onDetect: ({ helper, error }) => {
-          const toShow = [ "clock", "weather"]
-          const toHide = [ "calendar", "newsfeed"]
-          const modules = helper.getModules()
-          for (const module of modules) {
-            if (toShow.includes(module.name)) module.show()
-            if (toHide.includes(module.name)) module.hide()
-          }
-        },
-      },
-    ],
-  },
-},
-```
